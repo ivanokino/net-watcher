@@ -4,11 +4,11 @@ version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "handler"
+name = "netwatcher_handler"
 path = "src/backend/handler.rs" 
 
 [[bin]]
-name = "main"
+name = "netwatcher_main"
 path = "src/main.rs" 
 
 
