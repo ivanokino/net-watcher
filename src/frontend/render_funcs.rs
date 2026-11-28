@@ -4,15 +4,16 @@ use egui::Ui;
 use egui_extras::{Column, TableBuilder};
 
 pub fn render_socket(app: &mut GuiApp, ui: &mut Ui) {
+    let total_width = (ui.available_width() - 25.0).max(480.0);
     TableBuilder::new(ui)
         .striped(true)
         .sense(egui::Sense::click())
         .stick_to_bottom(true)
-        .column(Column::exact(70.0)) // NUM
-        .column(Column::exact(90.0)) // PID
-        .column(Column::exact(100.0)) //FAMILY
-        .column(Column::exact(100.0)) // TYPE
-        .column(Column::exact(120.0)) //PROCESS NAME
+        .column(Column::exact(total_width * (70.0 / 480.0))) // NUM
+        .column(Column::exact(total_width * (45.0 / 480.0))) // PID
+        .column(Column::exact(total_width * (90.0 / 480.0))) //FAMILY
+        .column(Column::exact(total_width * (100.0 / 480.0))) // TYPE
+        .column(Column::remainder().at_least(30.0)) //PROCESS NAME
         .header(24.0, |mut header| {
             header.col(|ui| {
                 ui.strong("NUM");
@@ -69,17 +70,18 @@ pub fn render_socket(app: &mut GuiApp, ui: &mut Ui) {
 }
 
 pub fn render_connect(app: &mut GuiApp, ui: &mut Ui) {
+    let total_width = (ui.available_width() - 25.0).max(480.0);
     TableBuilder::new(ui)
         .striped(true)
         .sense(egui::Sense::click())
         .stick_to_bottom(true)
-        .column(Column::exact(70.0)) // NUM
-        .column(Column::exact(90.0)) // PID
-        .column(Column::exact(65.0)) // FD
-        .column(Column::exact(100.0)) //FAMILY
-        .column(Column::exact(100.0)) // TYPE
-        .column(Column::exact(70.0)) //PORT
-        .column(Column::exact(120.0)) // PROCESS NAME
+        .column(Column::exact(total_width * (30.0 / 480.0))) // NUM
+        .column(Column::exact(total_width * (40.0 / 480.0))) // PID
+        .column(Column::exact(total_width * (30.0 / 480.0))) // FD
+        .column(Column::exact(total_width * (70.0 / 480.0))) //FAMILY
+        .column(Column::exact(total_width * (120.0 / 480.0))) // ADDRESS
+        .column(Column::exact(total_width * (70.0 / 480.0))) //PORT
+        .column(Column::remainder().at_least(30.0)) // PROCESS NAME
         .header(24.0, |mut header| {
             header.col(|ui| {
                 ui.strong("NUM");
@@ -146,15 +148,16 @@ pub fn render_connect(app: &mut GuiApp, ui: &mut Ui) {
     }
 }
 pub fn render_listen(app: &mut GuiApp, ui: &mut Ui) {
+    let total_width = (ui.available_width() - 25.0).max(480.0);
     TableBuilder::new(ui)
         .striped(true)
         .sense(egui::Sense::click())
         .stick_to_bottom(true)
-        .column(Column::exact(70.0)) // NUM
-        .column(Column::exact(90.0)) // PID
-        .column(Column::exact(90.0)) // FD
-        .column(Column::exact(120.0)) // PROCESS NAME
+        .column(Column::exact(total_width * (50.0 / 480.0))) // NUM
+        .column(Column::exact(total_width * (90.0 / 480.0))) // PID
+        .column(Column::exact(total_width * (50.0 / 480.0))) //FD
         .column(Column::exact(90.0)) // BACKLOG
+        .column(Column::remainder().at_least(30.0)) // PROCESS NAME
         .header(24.0, |mut header| {
             header.col(|ui| {
                 ui.strong("NUM");
@@ -166,10 +169,10 @@ pub fn render_listen(app: &mut GuiApp, ui: &mut Ui) {
                 ui.strong("FD");
             });
             header.col(|ui| {
-                ui.strong("NAME");
+                ui.strong("BACKLOG");
             });
             header.col(|ui| {
-                ui.strong("BACKLOG");
+                ui.strong("NAME");
             });
         })
         .body(|body| {
@@ -185,13 +188,13 @@ pub fn render_listen(app: &mut GuiApp, ui: &mut Ui) {
                 row.col(|ui| {
                     ui.label(s.fd.to_string());
                 });
-
-                row.col(|ui| {
-                    ui.label(s.comm_name());
-                });
                 row.col(|ui| {
                     ui.label(s.backlog.to_string());
                 });
+                row.col(|ui| {
+                    ui.label(s.comm_name());
+                });
+
                 if row.response().clicked() {
                     app.is_inf_click = true;
                     get_det_data(app, s.pid);
@@ -210,17 +213,18 @@ pub fn render_listen(app: &mut GuiApp, ui: &mut Ui) {
 }
 
 pub fn render_bind(app: &mut GuiApp, ui: &mut Ui) {
+    let total_width = (ui.available_width() - 25.0).max(480.0);
     TableBuilder::new(ui)
         .striped(true)
         .sense(egui::Sense::click())
         .stick_to_bottom(true)
-        .column(Column::exact(70.0)) // NUM
-        .column(Column::exact(90.0)) // PID
-        .column(Column::exact(90.0)) // PID
-        .column(Column::exact(100.0)) //FAMILY
-        .column(Column::exact(100.0)) // TYPE
-        .column(Column::exact(70.0)) //PORT
-        .column(Column::exact(120.0)) // PROCESS NAME
+        .column(Column::exact(total_width * (30.0 / 480.0))) // NUM
+        .column(Column::exact(total_width * (50.0 / 480.0))) // PID
+        .column(Column::exact(total_width * (40.0 / 480.0))) // FD
+        .column(Column::exact(total_width * (75.0 / 480.0))) //FAMILY
+        .column(Column::exact(total_width * (100.0 / 480.0))) // ADDR
+        .column(Column::exact(total_width * (75.0 / 480.0))) //PORT
+        .column(Column::remainder().at_least(30.0)) // PROCESS NAME
         .header(24.0, |mut header| {
             header.col(|ui| {
                 ui.strong("NUM");
